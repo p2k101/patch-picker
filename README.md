@@ -11,7 +11,7 @@ A free, simple patch browser and backup tool for the Novation MiniNova. One web 
 
 ## Guide
 
-The same guide is behind the **Help** button on the page, in English and Polish.
+**[Illustrated guide](https://p2k101.github.io/patch-picker/#help)** with drawings of which buttons to press on the synth, in English and Polish. The text version:
 
 ### Before you start
 

@@ -22,6 +22,7 @@ main{padding:16px 20px 50px}h2{font-size:14px;color:var(--dim);margin:20px 0 8px
 .help{max-width:660px;color:var(--dim)}.help b{color:var(--tx)}a{color:#8ab4ff}footer{padding:18px 20px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
 dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;max-width:440px}dialog::backdrop{background:#000a}select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px}
 #hd{max-width:720px;max-height:88vh;padding:0 22px 18px}#hh{position:sticky;top:0;background:var(--card);padding:14px 0}#hd h2{color:var(--tx);font-size:16px}#hd li{margin:5px 0;color:#c9cede}
+.pics{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.pics li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:0!important}.pics svg{width:100%;display:block}.pics p{margin:8px 2px 2px;font-size:14px;color:var(--tx)}
 [hidden]{display:none!important}
 </style></head><body>
 <header>
@@ -39,12 +40,12 @@ dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);borde
 <dialog id="dlg"><p id="dt"></p><p id="dsel"></p><div class="row"><span class="sp"></span><button id="dn"></button><button id="dy" class="pri"></button></div></dialog>
 <script>
 'use strict';
-const T={en:{help2:'Help',close:'Close',drv:'Novation driver downloads',con:'Connect',bak:'Back up',add:'Add .syx',res:'Restore',lang:'PL',q:'Search',off:'Not connected',ok:'MiniNova connected',none:'MiniNova not found. Check the USB cable and the Novation USB driver, then press Connect.',nomidi:'This browser has no Web MIDI. Use Chrome or Edge on a computer.',deny:'MIDI access was blocked. Allow it in the site settings and try again.',
+const T={en:{pnote:'Drawing simplified; empty screens mean the text there can vary. Use the PAGE arrows right under the screen, not the PATCH or OCT arrows.',help2:'Help',close:'Close',drv:'Novation driver downloads',con:'Connect',bak:'Back up',add:'Add .syx',res:'Restore',lang:'PL',q:'Search',off:'Not connected',ok:'MiniNova connected',none:'MiniNova not found. Check the USB cable and the Novation USB driver, then press Connect.',nomidi:'This browser has no Web MIDI. Use Chrome or Edge on a computer.',deny:'MIDI access was blocked. Allow it in the site settings and try again.',
 all:'All',fav:'★ Favourites',ext:'My packs',any:'All types',playing:'Playing',save:'Save to synth…',wait:'On the MiniNova: MENU → Dump → OK, PAGE ► to “Dump All”, then OK. The synth screen shows nothing while sending. Received: ',done:'Backup complete and downloaded. Keep the file safe.',part:'The dump stopped early, so the backup is incomplete. Try again. Received: ',
 saveq:'Save “%” permanently? Only empty slots are listed. First set MENU → Global → Protect → Off on the synth.',check:'Does the MiniNova now show “%”? If you see another name or “Memory Protect!”, choose No.',yes:'Yes',no:'No',sv:'Save',can:'Cancel',nob:'Make a full backup first. Saving is locked until then.',full:'No empty slots left.',
 resq:'Overwrite ALL 384 patches in the MiniNova with this file? This cannot be undone without another backup. Set Protect to Off first.',resgo:'Restoring, do not unplug: ',resok:'All patches sent. Turn Protect back On and check a few patches.',bad:'This is not a full 384-patch backup.',added:'New patches: ',nopat:'No MiniNova patches found in this file.',lost:'MiniNova disconnected.',quota:'Browser storage is full; this will not be remembered.',rm:'Remove pack',empty:'Nothing here.',
 help:['1. Plug in the MiniNova over USB and press Connect.','2. Press Back up to save all 384 patches and see their names.','3. Add .syx packs. Click a patch to hear it; your memory is not changed. Use ← → to step through.'],packs:'Free packs from their authors: ',foot:'Free and open source. Not affiliated with or endorsed by Novation. Everything stays in your browser. No warranty: keep a backup.'},
-pl:{help2:'Pomoc',close:'Zamknij',drv:'Sterowniki na stronie Novation',con:'Połącz',bak:'Zrób kopię',add:'Dodaj .syx',res:'Przywróć',lang:'EN',q:'Szukaj',off:'Niepołączona',ok:'MiniNova połączona',none:'Nie widzę MiniNovy. Sprawdź kabel USB i sterownik Novation, potem kliknij Połącz.',nomidi:'Ta przeglądarka nie obsługuje Web MIDI. Użyj Chrome albo Edge na komputerze.',deny:'Dostęp do MIDI jest zablokowany. Zezwól na niego w ustawieniach strony i spróbuj ponownie.',
+pl:{pnote:'Rysunek uproszczony; pusty ekran oznacza, że napis może być różny. Używaj strzałek PAGE tuż pod ekranem, a nie strzałek PATCH ani OCT.',help2:'Pomoc',close:'Zamknij',drv:'Sterowniki na stronie Novation',con:'Połącz',bak:'Zrób kopię',add:'Dodaj .syx',res:'Przywróć',lang:'EN',q:'Szukaj',off:'Niepołączona',ok:'MiniNova połączona',none:'Nie widzę MiniNovy. Sprawdź kabel USB i sterownik Novation, potem kliknij Połącz.',nomidi:'Ta przeglądarka nie obsługuje Web MIDI. Użyj Chrome albo Edge na komputerze.',deny:'Dostęp do MIDI jest zablokowany. Zezwól na niego w ustawieniach strony i spróbuj ponownie.',
 all:'Wszystko',fav:'★ Ulubione',ext:'Moje paczki',any:'Wszystkie typy',playing:'Gra',save:'Zapisz w syntezatorze…',wait:'Na MiniNovie: MENU → Dump → OK, PAGE ► do „Dump All”, potem OK. Ekran syntezatora nic nie pokazuje. Odebrano: ',done:'Kopia gotowa i pobrana. Zachowaj ten plik.',part:'Zrzut się urwał i kopia jest niepełna. Spróbuj ponownie. Odebrano: ',
 saveq:'Zapisać „%” na stałe? Lista zawiera tylko puste miejsca. Najpierw ustaw na syntezatorze MENU → Global → Protect → Off.',check:'Czy MiniNova pokazuje teraz „%”? Jeśli widzisz inną nazwę albo „Memory Protect!”, wybierz Nie.',yes:'Tak',no:'Nie',sv:'Zapisz',can:'Anuluj',nob:'Najpierw zrób pełną kopię. Do tego czasu zapis jest zablokowany.',full:'Nie ma już pustych miejsc.',
 resq:'Nadpisać WSZYSTKIE 384 patche w MiniNovie tym plikiem? Bez innej kopii nie da się tego cofnąć. Najpierw ustaw Protect na Off.',resgo:'Przywracam, nie odłączaj: ',resok:'Wszystkie patche wysłane. Włącz Protect z powrotem i sprawdź kilka patchy.',bad:'To nie jest pełna kopia 384 patchy.',added:'Nowe patche: ',nopat:'W tym pliku nie ma patchy MiniNovy.',lost:'MiniNova została odłączona.',quota:'Pamięć przeglądarki jest pełna; tego nie zapamiętam.',rm:'Usuń paczkę',empty:'Nic tu nie ma.',
@@ -89,9 +90,9 @@ function play(x){if(busy||dump)return;
  let ok;if(x.slot>=0)ok=select(x.slot);else{const m=x.m.slice();m[7]=0;m[11]=0;m[12]=0;ok=tx(m)}   // byte 7 = 0: edit buffer only
  if(ok){cur=x.id;draw()}}
 async function backup(){
- if(dump){dump=null;say('');return head()}
+ if(dump){dump=null;say('');return draw()}
  if(!out){await connect();if(!out)return}
- const d=dump={list:[],last:Date.now()};head();
+ const d=dump={list:[],last:Date.now()};draw();scrollTo(0,0);
  while(dump===d){const n=new Set(d.list.map(m=>m[11]*128+m[12])).size,a=n===384&&full(d.list);say(t.wait+n+' / 384');
   if(a){dump=null;mem=a;saveMem();download(a);say(t.done);break}
   if(n&&Date.now()-d.last>8000){dump=null;say(t.part+n+' / 384');break}
@@ -132,8 +133,8 @@ function draw(){head();const q=$('q').value.toLowerCase();
  $('types').replaceChildren(btn(t.any,type===null,()=>{type=null;draw()}),...TYPES.map((n,k)=>k).slice(1).concat(0).filter(k=>c[k]||type===k).map(k=>btn(TYPES[k],type===k,()=>{type=type===k?null:k;draw()},c[k]||0)));
  vis=type===null?a:a.filter(x=>x.m&&!init(x.m)&&ty(x.m)===type);
  const now=items().find(x=>x.id===cur);$('now').hidden=!now;if(now){$('nowt').textContent=t.playing+': '+(now.slot>=0?slot(now.slot)+' ':'')+(now.m?name(now.m):'');$('save').hidden=now.slot>=0}
- const o=[];
- if(!mem.length||(tab==='ext'&&!packs.length)){const h=document.createElement('div');h.className='help';t.help.forEach(s=>{const p=document.createElement('p');p.textContent=s;h.append(p)});
+ const o=[];if(dump)o.push(pics('backup'),note());
+ else if(!mem.length||(tab==='ext'&&!packs.length)){const h=document.createElement('div');h.className='help';t.help.forEach(s=>{const p=document.createElement('p');p.textContent=s;h.append(p)});
   const p=document.createElement('p');p.append(t.packs);LINKS.forEach(([n,u],i)=>{const l=document.createElement('a');l.href=u;l.textContent=n;l.target='_blank';l.rel='noopener';p.append(i?', ':'',l)});h.append(p);const g=btn(t.help2,true,guide);g.removeAttribute('aria-pressed');h.append(g);o.push(h)}
  else if(!vis.length){const p=document.createElement('p');p.textContent=t.empty;o.push(p)}
  let g,last=null;for(const x of vis){if(x.pack!==last){last=x.pack;if(last){const h=document.createElement('h2');h.textContent=last+' ';if(tab==='ext')h.append(btn(t.rm,false,()=>{packs=packs.filter(p=>p.name!==x.pack);savePacks();draw()}));o.push(h)}g=document.createElement('div');g.className='grid';o.push(g)}
@@ -145,8 +146,37 @@ function draw(){head();const q=$('q').value.toLowerCase();
  const F=$('foot');F.textContent=t.foot}
 $('con').onclick=connect;$('bak').onclick=backup;$('save').onclick=store;$('add').onclick=()=>$('file').click();$('res').onclick=()=>$('rfile').click();
 $('file').onchange=e=>{const f=[...e.target.files];e.target.value='';addFiles(f)};$('rfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restore(f)};
+// Own schematic of the control panel. hot = controls to highlight, lcd = display lines.
+const PIC={
+ backup:[[['menu'],['',''],'Press MENU.','Wciśnij MENU.'],
+  [['right'],['Dump',''],'Press PAGE ► again and again until the screen shows Dump.','Wciskaj PAGE ►, aż na ekranie będzie Dump.'],
+  [['ok'],['Dump',''],'Press OK to enter it.','Wciśnij OK, żeby wejść.'],
+  [['right'],['Dump All',''],'Press PAGE ► again until you see Dump All.','Znowu wciskaj PAGE ►, aż zobaczysz Dump All.'],
+  [['ok'],['Dump All','OK?'],'Press OK. If it asks “OK?”, press OK once more.','Wciśnij OK. Jeśli zapyta „OK?”, wciśnij OK jeszcze raz.'],
+  [[],['Dump All',''],'Hands off for a minute. The synth shows nothing new; watch the counter on this page.','Nic nie dotykaj przez minutę. Syntezator nic nowego nie pokaże, patrz na licznik na stronie.']],
+ protect:[[['menu'],['',''],'Press MENU.','Wciśnij MENU.'],
+  [['right'],['Global',''],'Press PAGE ► until you see Global.','Wciskaj PAGE ►, aż zobaczysz Global.'],
+  [['ok'],['Global',''],'Press OK to enter it.','Wciśnij OK, żeby wejść.'],
+  [['right'],['Protect','On'],'Press PAGE ► until you see Protect.','Wciskaj PAGE ►, aż zobaczysz Protect.'],
+  [['data'],['Protect','Off'],'Turn the DATA knob until it says Off. Later, turn it back to On the same way.','Kręć gałką DATA, aż będzie Off. Potem tak samo ustaw z powrotem On.'],
+  [['menu'],['',''],'Hold MENU for over a second to leave the menu.','Przytrzymaj MENU ponad sekundę, żeby wyjść z menu.']]};
+function panel(hot,lcd){const N='http://www.w3.org/2000/svg',g=document.createElementNS(N,'svg');g.setAttribute('viewBox','0 0 240 178');g.setAttribute('aria-hidden','true');
+ const el=(n,a,x)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;g.append(e);return e};
+ const text=(x,y,v,c,z,o)=>el('text',{x,y,fill:c||'#fff','font-size':z||9,'text-anchor':'middle','font-family':'system-ui,sans-serif','font-weight':700,...o},v);
+ const key=(id,x,y,w,h,v)=>{const on=hot.includes(id);if(on)el('rect',{x:x-5,y:y-5,width:w+10,height:h+10,rx:8,fill:'none',stroke:'#ffb52e','stroke-width':3.5});
+  el('rect',{x,y,width:w,height:h,rx:4,fill:on?'#ffb52e':'#15171d',stroke:'#000'});text(x+w/2,y+h/2+3.5,v,on?'#15171d':'#fff',id==='left'||id==='right'?12:9)};
+ el('rect',{x:0,y:0,width:240,height:178,rx:9,fill:'#2b46a0'});el('rect',{x:12,y:12,width:142,height:66,rx:5,fill:'#0c0d11'});el('rect',{x:20,y:19,width:126,height:52,rx:3,fill:'#8fc4ff'});
+ lcd.forEach((v,i)=>text(28,41+i*21,v,'#0b1f4d',19,{'text-anchor':'start','font-family':'ui-monospace,Menlo,Consolas,monospace'}));
+ key('left',20,92,34,20,'◁');text(83,106,'PAGE');key('right',112,92,34,20,'▷');
+ key('menu',16,128,38,28,'MENU');text(35,170,'BACK','#cdd8ff',7);key('ok',64,128,38,28,'OK');key('save',112,128,38,28,'SAVE');
+ const d=hot.includes('data');if(d){el('circle',{cx:196,cy:54,r:29,fill:'none',stroke:'#ffb52e','stroke-width':3.5});text(196,18,'↻','#ffb52e',17)}
+ el('circle',{cx:196,cy:54,r:21,fill:d?'#ffb52e':'#15171d',stroke:'#000'});el('line',{x1:196,y1:54,x2:196,y2:36,stroke:d?'#15171d':'#fff','stroke-width':3});text(196,98,'DATA');
+ text(196,138,'PATCH','#9fb0e8',7);for(const x of[174,200])el('rect',{x,y:142,width:18,height:14,rx:3,fill:'#1d2f70'});
+ return g}
+function pics(kind){const o=document.createElement('ol');o.className='pics';PIC[kind].forEach(([hot,lcd,en,pl],i)=>{const l=document.createElement('li'),c=document.createElement('p'),b=document.createElement('b');b.textContent=(i+1)+'. ';c.append(b,L==='pl'?pl:en);l.append(panel(hot,lcd),c);o.append(l)});return o}
+const note=()=>{const p=document.createElement('p');p.className='help';p.textContent=t.pnote;return p};
 function guide(){$('ht').textContent=t.help2;$('hc').textContent=t.close;const o=[];
- GUIDE[L].forEach(([h,li],i)=>{const e=document.createElement('h2'),u=document.createElement('ul');e.textContent=h;li.forEach(x=>{const l=document.createElement('li');l.textContent=x;u.append(l)});o.push(e,u);
+ GUIDE[L].forEach(([h,li],i)=>{const e=document.createElement('h2'),u=document.createElement('ul');e.textContent=h;li.forEach(x=>{const l=document.createElement('li');l.textContent=x;u.append(l)});o.push(e);if(i===2)o.push(pics('backup'),note());if(i===4)o.push(pics('protect'),note());o.push(u);
   if(!i){const p=document.createElement('p'),a=document.createElement('a');a.href=DRV;a.target='_blank';a.rel='noopener';a.textContent=t.drv;p.append(a);o.push(p)}});
  $('hx').replaceChildren(...o);$('hd').showModal();$('hd').scrollTop=0}
 $('hb').onclick=guide;$('hc').onclick=()=>$('hd').close();
@@ -154,5 +184,5 @@ $('q').oninput=draw;$('lang').onclick=()=>{L=L==='en'?'pl':'en';t=T[L];put('lang
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if(!busy)addFiles([...e.dataTransfer.files])});
 addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||document.querySelector('dialog[open]')||e.target.matches('input,select')||!vis.length)return;e.preventDefault();
  const i=vis.findIndex(x=>x.id===cur);play(vis[i<0?0:(i+d+vis.length)%vis.length]);document.querySelector('.cur')?.scrollIntoView({block:'nearest'})});
-draw();
+draw();if(location.hash==='#help')guide();
 </script></body></html>
